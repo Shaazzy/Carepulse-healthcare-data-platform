@@ -1,0 +1,84 @@
+{
+	"name": "PL_CarePulse_Bronze_Silver_Gold",
+	"properties": {
+		"activities": [
+			{
+				"name": "NB_Bronze_Ingestion",
+				"type": "DatabricksNotebook",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/aokechapp@gmail.com/01_ingest_iot_bronze"
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks_CarePulse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "NB_Silver_Transformation",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "NB_Bronze_Ingestion",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/aokechapp@gmail.com/02_transform_iot_silver"
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks_CarePulse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "NB_Gold_Aggregation",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "NB_Silver_Transformation",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/aokechapp@gmail.com/03_build_iot_gold"
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks_CarePulse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-11-30T18:33:36Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
