@@ -1,0 +1,16 @@
+{
+	"name": "carepulse-adf-01",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "4d1c22b8-3a78-4058-ba1b-c5be29e5fe29",
+		"tenantId": "0f6b4c35-13b2-41c1-9294-bb0f42c2d495"
+	}
+}
